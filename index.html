@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinema - Sistema de Controle</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { 
+      padding-top: 70px; 
+      background-color: #f8f9fa;
+    }
+
+    .btn-menu {
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .btn-menu:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+
+    .resumo-item {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    table th, table td {
+      vertical-align: middle !important;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">🎬 Sistema de Cinema</a>
+    </div>
+  </nav>
+
+  <div class="container mt-5 pt-4">
+    <div class="row">
+      <!-- MENU E RESUMO -->
+      <div class="col-md-3">
+        <div class="card mb-3">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Menu de Opções</h5>
+          </div>
+          <div class="card-body d-grid gap-2">
+            <button class="btn btn-outline-primary btn-menu" data-action="cadastrar-filme">📽️ Cadastrar Filmes</button>
+            <button class="btn btn-outline-primary btn-menu" data-action="cadastrar-sala">🏢 Cadastrar Salas</button>
+            <button class="btn btn-outline-primary btn-menu" data-action="cadastrar-sessao">🎭 Cadastrar Sessões</button>
+            <button class="btn btn-outline-primary btn-menu" data-action="vender-ingresso">🎫 Vender Ingressos</button>
+            <button class="btn btn-outline-primary btn-menu" data-action="ver-sessoes">📋 Ver Sessões Disponíveis</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0">📊 Resumo</h5>
+          </div>
+          <div class="card-body">
+            <p class="resumo-item" id="resumo-filmes">🎬 Filmes: 0</p>
+            <p class="resumo-item" id="resumo-salas">🏢 Salas: 0</p>
+            <p class="resumo-item" id="resumo-sessoes">🎭 Sessões: 0</p>
+            <p class="resumo-item" id="resumo-ingressos">🎫 Ingressos: 0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTEÚDO -->
+      <div class="col-md-9">
+        <div class="card">
+          <div class="card-header bg-light">
+            <h3 id="titulo-conteudo" class="mb-0">Bem-vindo ao Sistema de Cinema</h3>
+          </div>
+          <div class="card-body">
+            <div id="conteudo">
+              <!-- Tela Inicial -->
+              <div id="tela-inicial">
+                <p class="lead">Gerencie filmes, salas, sessões e ingressos facilmente.</p>
+                <p>Selecione uma opção no menu à esquerda para começar.</p>
+              </div>
+
+              <!-- Tela Cadastrar Filme -->
+              <div id="tela-cadastrar-filme" style="display:none;">
+                <form id="form-filme">
+                  <div class="row mb-3">
+                    <div class="col">
+                      <input type="text" class="form-control" id="titulo-filme" placeholder="Título" required>
+                    </div>
+                    <div class="col">
+                      <input type="number" class="form-control" id="duracao-filme" placeholder="Duração (min)" required>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <input type="text" class="form-control" id="classificacao-filme" placeholder="Classificação" required>
+                    </div>
+                    <div class="col">
+                      <input type="text" class="form-control" id="genero-filme" placeholder="Gênero" required>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary mb-3">Cadastrar Filme</button>
+                </form>
+                <div id="lista-filmes" class="table-responsive">
+                  <table class="table table-striped table-hover">
+                    <thead class="table-primary">
+                      <tr>
+                        <th>Título</th>
+                        <th>Duração</th>
+                        <th>Classificação</th>
+                        <th>Gênero</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Tela Cadastrar Sala -->
+              <div id="tela-cadastrar-sala" style="display:none;">
+                <form id="form-sala">
+                  <div class="row mb-3">
+                    <div class="col">
+                      <input type="number" class="form-control" id="numero-sala" placeholder="Número da Sala" required>
+                    </div>
+                    <div class="col">
+                      <input type="number" class="form-control" id="capacidade-sala" placeholder="Capacidade" required>
+                    </div>
+                    <div class="col">
+                      <input type="text" class="form-control" id="tipo-tela" placeholder="Tipo de Tela" required>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary mb-3">Cadastrar Sala</button>
+                </form>
+                <div id="lista-salas" class="table-responsive">
+                  <table class="table table-striped table-hover">
+                    <thead class="table-success">
+                      <tr>
+                        <th>Número</th>
+                        <th>Capacidade</th>
+                        <th>Tipo</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Tela Cadastrar Sessão -->
+              <div id="tela-cadastrar-sessao" style="display:none;">
+                <form id="form-sessao">
+                  <div class="row mb-3">
+                    <div class="col">
+                      <select class="form-select" id="filme-sessao" required></select>
+                    </div>
+                    <div class="col">
+                      <select class="form-select" id="sala-sessao" required></select>
+                    </div>
+                    <div class="col">
+                      <input type="date" class="form-control" id="data-sessao" required>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <input type="time" class="form-control" id="hora-sessao" required>
+                    </div>
+                    <div class="col">
+                      <input type="number" step="0.01" class="form-control" id="preco-sessao" placeholder="Preço" required>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary mb-3">Cadastrar Sessão</button>
+                </form>
+                <div id="lista-sessoes" class="table-responsive">
+                  <table class="table table-striped table-hover">
+                    <thead class="table-info">
+                      <tr>
+                        <th>Filme</th>
+                        <th>Sala</th>
+                        <th>Data</th>
+                        <th>Hora</th>
+                        <th>Preço</th>
+                        <th>Ingressos</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Tela Vender Ingresso -->
+              <div id="tela-vender-ingresso" style="display:none;">
+                <form id="form-ingresso" class="mb-3">
+                  <div class="row mb-3">
+                    <div class="col">
+                      <select class="form-select" id="sessao-ingresso" required></select>
+                    </div>
+                    <div class="col">
+                      <input type="number" class="form-control" id="quantidade-ingressos" placeholder="Quantidade" required>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary mb-3">Vender Ingressos</button>
+                </form>
+                <div id="info-ingresso"></div>
+              </div>
+
+              <!-- Tela Ver Sessões -->
+              <div id="tela-ver-sessoes" style="display:none;">
+                <div class="table-responsive">
+                  <table class="table table-striped table-hover">
+                    <thead class="table-warning">
+                      <tr>
+                        <th>Filme</th>
+                        <th>Sala</th>
+                        <th>Data</th>
+                        <th>Hora</th>
+                        <th>Ingressos Vendidos</th>
+                      </tr>
+                    </thead>
+                    <tbody id="lista-sessoes-disponiveis"></tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="cinema.js"></script>
+</body>
+</html>
